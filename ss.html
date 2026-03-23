@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Авторизация</title>
+    <title>Змейка</title>
     <style>
         * {
             margin: 0;
@@ -12,9 +12,14 @@
         }
         
         body {
-            background-color: #f5f5f5;
+            background-color: #1a1a2e;
             font-family: Arial, Verdana, sans-serif;
             min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
         }
         
         /* Кнопка меню */
@@ -24,7 +29,7 @@
             left: 20px;
             width: 50px;
             height: 50px;
-            background-color: #1a1a1a;
+            background-color: #16213e;
             border-radius: 8px;
             display: flex;
             align-items: center;
@@ -33,7 +38,7 @@
             font-size: 24px;
             cursor: pointer;
             z-index: 1001;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
             transition: transform 0.2s;
         }
         
@@ -48,9 +53,9 @@
             top: 0;
             width: 250px;
             height: 100vh;
-            background-color: #fff;
+            background-color: #0f3460;
             padding: 80px 20px 20px;
-            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+            box-shadow: 2px 0 10px rgba(0,0,0,0.3);
             z-index: 1000;
             transition: left 0.3s ease;
             overflow-y: auto;
@@ -63,7 +68,7 @@
         .sidebar a {
             display: block;
             padding: 12px;
-            color: #333;
+            color: #fff;
             text-decoration: none;
             margin-bottom: 8px;
             border-radius: 5px;
@@ -71,29 +76,31 @@
         }
         
         .sidebar a:hover {
-            background-color: #f0f0f0;
+            background-color: #16213e;
         }
         
         .sidebar hr {
             margin: 15px 0;
             border: none;
-            border-top: 1px solid #eee;
+            border-top: 1px solid #1a1a2e;
         }
         
         .sidebar button {
             width: 100%;
             padding: 10px;
             margin-bottom: 10px;
-            background-color: #fff;
-            border: 1px solid #ddd;
+            background-color: #e94560;
+            border: none;
             border-radius: 5px;
             cursor: pointer;
             font-size: 14px;
+            color: white;
+            font-weight: bold;
             transition: background-color 0.2s;
         }
         
         .sidebar button:hover {
-            background-color: #f5f5f5;
+            background-color: #c73e54;
         }
         
         /* Затемнение фона */
@@ -112,59 +119,41 @@
             display: block;
         }
         
-        /* Основной контент */
-        .main-content {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            min-height: 100vh;
-            padding: 20px;
+        /* Игровое поле */
+        .game-container {
+            text-align: center;
         }
         
-        .login-form {
-            background-color: #90EE90;
-            border-radius: 15px;
-            padding: 40px;
-            width: 100%;
-            max-width: 400px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-        }
-        
-        .form-input {
-            width: 100%;
-            padding: 12px 15px;
+        h1 {
             margin-bottom: 20px;
-            border: none;
-            border-radius: 8px;
-            background-color: white;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-            font-size: 14px;
+            font-size: 2.5rem;
+            color: #e94560;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
         }
         
-        .form-input:focus {
-            outline: none;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        .score-board {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: #4ecca3;
         }
         
-        .checkbox-container {
-            display: flex;
-            align-items: center;
-            margin-bottom: 25px;
-            color: #333;
-            font-size: 14px;
+        canvas {
+            background-color: #0f3460;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+            border: 3px solid #e94560;
         }
         
-        .checkbox-container input {
-            margin-right: 10px;
-            width: 18px;
-            height: 18px;
-            cursor: pointer;
+        .controls {
+            margin-top: 20px;
+            color: #aaa;
+            font-size: 0.9rem;
         }
         
-        .btn-login {
-            width: 100%;
-            padding: 12px;
-            background-color: #28a745;
+        .btn-restart {
+            margin-top: 20px;
+            padding: 12px 30px;
+            background-color: #e94560;
             border: none;
             border-radius: 8px;
             color: white;
@@ -174,8 +163,32 @@
             transition: background-color 0.3s;
         }
         
-        .btn-login:hover {
-            background-color: #218838;
+        .btn-restart:hover {
+            background-color: #c73e54;
+        }
+        
+        .game-over {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: rgba(26, 26, 46, 0.95);
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            display: none;
+            z-index: 100;
+            border: 2px solid #e94560;
+        }
+        
+        .game-over h2 {
+            color: #e94560;
+            margin-bottom: 20px;
+        }
+        
+        .game-over p {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
         }
     </style>
 </head>
@@ -188,31 +201,36 @@
     
     <!-- Боковое меню -->
     <div class="sidebar" id="sidebar">
-        <a href="#">Главная</a>
-        <a href="#">О нас</a>
-        <a href="#">Контакты</a>
-        <a href="#">Помощь</a>
+        <a href="#" onclick="restartGame()">Новая игра</a>
+        <a href="#">Правила</a>
+        <a href="#">Рекорды</a>
+        <a href="#">Настройки</a>
         <hr>
-        <button onclick="window.open('https://web.max.ru', '_blank')">Перейти в МАКС</button>
-        <button onclick="window.open('https://vk.com', '_blank')">Перейти во ВКонтакте</button>
+        <button onclick="restartGame()">🔄 Перезапустить</button>
+        <button onclick="togglePause()">⏸️ Пауза</button>
     </div>
     
     <!-- Основной контент -->
-    <div class="main-content">
-        <div class="login-form">
-            <input type="text" class="form-input" placeholder="Введите логин">
-            <input type="password" class="form-input" placeholder="Введите пароль">
-            
-            <div class="checkbox-container">
-                <input type="checkbox" id="remember">
-                <label for="remember">Не выходить из системы</label>
-            </div>
-            
-            <button class="btn-login">Войти</button>
+    <div class="game-container">
+        <h1>🐍 ЗМЕЙКА</h1>
+        <div class="score-board">Счёт: <span id="score">0</span></div>
+        <canvas id="gameCanvas" width="400" height="400"></canvas>
+        <div class="controls">
+            Управление: стрелки или WASD<br>
+            Пробел - пауза
         </div>
+        <button class="btn-restart" onclick="restartGame()">🔄 Новая игра</button>
+    </div>
+    
+    <!-- Экран проигрыша -->
+    <div class="game-over" id="gameOver">
+        <h2>ИГРА ОКОНЧЕНА</h2>
+        <p>Ваш счёт: <span id="finalScore">0</span></p>
+        <button class="btn-restart" onclick="restartGame()">Играть снова</button>
     </div>
     
     <script>
+        // Меню
         const menuBtn = document.getElementById('menuBtn');
         const sidebar = document.getElementById('sidebar');
         const overlay = document.getElementById('overlay');
@@ -225,10 +243,273 @@
         menuBtn.addEventListener('click', toggleMenu);
         overlay.addEventListener('click', toggleMenu);
         
-        // Закрытие меню при клике на ссылку
         document.querySelectorAll('.sidebar a').forEach(link => {
-            link.addEventListener('click', toggleMenu);
+            link.addEventListener('click', () => {
+                if(link.textContent !== 'Новая игра') {
+                    toggleMenu();
+                }
+            });
         });
+        
+        // Игра Змейка
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        const scoreElement = document.getElementById('score');
+        const finalScoreElement = document.getElementById('finalScore');
+        const gameOverScreen = document.getElementById('gameOver');
+        
+        const gridSize = 20;
+        const tileCount = canvas.width / gridSize;
+        
+        let snake = [];
+        let food = {};
+        let direction = { x: 1, y: 0 };
+        let nextDirection = { x: 1, y: 0 };
+        let score = 0;
+        let gameLoop;
+        let isPaused = false;
+        let isGameOver = false;
+        let gameSpeed = 100;
+        
+        function initGame() {
+            snake = [
+                { x: 5, y: 10 },
+                { x: 4, y: 10 },
+                { x: 3, y: 10 }
+            ];
+            direction = { x: 1, y: 0 };
+            nextDirection = { x: 1, y: 0 };
+            score = 0;
+            isPaused = false;
+            isGameOver = false;
+            scoreElement.textContent = score;
+            gameOverScreen.style.display = 'none';
+            placeFood();
+        }
+        
+        function placeFood() {
+            do {
+                food = {
+                    x: Math.floor(Math.random() * tileCount),
+                    y: Math.floor(Math.random() * tileCount)
+                };
+            } while (snake.some(segment => segment.x === food.x && segment.y === food.y));
+        }
+        
+        function update() {
+            if (isPaused || isGameOver) return;
+            
+            direction = { ...nextDirection };
+            
+            const head = {
+                x: snake[0].x + direction.x,
+                y: snake[0].y + direction.y
+            };
+            
+            // Проверка столкновений
+            if (head.x < 0 || head.x >= tileCount || 
+                head.y < 0 || head.y >= tileCount ||
+                snake.some(segment => segment.x === head.x && segment.y === head.y)) {
+                gameOver();
+                return;
+            }
+            
+            snake.unshift(head);
+            
+            // Проверка еды
+            if (head.x === food.x && head.y === food.y) {
+                score += 10;
+                scoreElement.textContent = score;
+                placeFood();
+            } else {
+                snake.pop();
+            }
+        }
+        
+        function draw() {
+            // Очистка
+            ctx.fillStyle = '#0f3460';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Сетка
+            ctx.strokeStyle = '#16213e';
+            ctx.lineWidth = 0.5;
+            for (let i = 0; i <= tileCount; i++) {
+                ctx.beginPath();
+                ctx.moveTo(i * gridSize, 0);
+                ctx.lineTo(i * gridSize, canvas.height);
+                ctx.stroke();
+                ctx.beginPath();
+                ctx.moveTo(0, i * gridSize);
+                ctx.lineTo(canvas.width, i * gridSize);
+                ctx.stroke();
+            }
+            
+            // Еда
+            ctx.fillStyle = '#e94560';
+            ctx.beginPath();
+            ctx.arc(
+                food.x * gridSize + gridSize / 2,
+                food.y * gridSize + gridSize / 2,
+                gridSize / 2 - 2,
+                0,
+                Math.PI * 2
+            );
+            ctx.fill();
+            
+            // Змейка
+            snake.forEach((segment, index) => {
+                const gradient = ctx.createRadialGradient(
+                    segment.x * gridSize + gridSize / 2,
+                    segment.y * gridSize + gridSize / 2,
+                    0,
+                    segment.x * gridSize + gridSize / 2,
+                    segment.y * gridSize + gridSize / 2,
+                    gridSize / 2
+                );
+                
+                if (index === 0) {
+                    gradient.addColorStop(0, '#4ecca3');
+                    gradient.addColorStop(1, '#3db892');
+                } else {
+                    gradient.addColorStop(0, '#3db892');
+                    gradient.addColorStop(1, '#2d9a7a');
+                }
+                
+                ctx.fillStyle = gradient;
+                ctx.beginPath();
+                ctx.roundRect(
+                    segment.x * gridSize + 1,
+                    segment.y * gridSize + 1,
+                    gridSize - 2,
+                    gridSize - 2,
+                    5
+                );
+                ctx.fill();
+                
+                // Глаза у головы
+                if (index === 0) {
+                    ctx.fillStyle = 'white';
+                    const eyeSize = 4;
+                    const eyeOffset = 5;
+                    
+                    if (direction.x === 1) {
+                        ctx.beginPath();
+                        ctx.arc(segment.x * gridSize + gridSize - eyeOffset, segment.y * gridSize + 6, eyeSize, 0, Math.PI * 2);
+                        ctx.arc(segment.x * gridSize + gridSize - eyeOffset, segment.y * gridSize + gridSize - 6, eyeSize, 0, Math.PI * 2);
+                        ctx.fill();
+                    } else if (direction.x === -1) {
+                        ctx.beginPath();
+                        ctx.arc(segment.x * gridSize + eyeOffset, segment.y * gridSize + 6, eyeSize, 0, Math.PI * 2);
+                        ctx.arc(segment.x * gridSize + eyeOffset, segment.y * gridSize + gridSize - 6, eyeSize, 0, Math.PI * 2);
+                        ctx.fill();
+                    } else if (direction.y === -1) {
+                        ctx.beginPath();
+                        ctx.arc(segment.x * gridSize + 6, segment.y * gridSize + eyeOffset, eyeSize, 0, Math.PI * 2);
+                        ctx.arc(segment.x * gridSize + gridSize - 6, segment.y * gridSize + eyeOffset, eyeSize, 0, Math.PI * 2);
+                        ctx.fill();
+                    } else {
+                        ctx.beginPath();
+                        ctx.arc(segment.x * gridSize + 6, segment.y * gridSize + gridSize - eyeOffset, eyeSize, 0, Math.PI * 2);
+                        ctx.arc(segment.x * gridSize + gridSize - 6, segment.y * gridSize + gridSize - eyeOffset, eyeSize, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                }
+            });
+            
+            // Пауза
+            if (isPaused) {
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.5)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.fillStyle = 'white';
+                ctx.font = '30px Arial';
+                ctx.textAlign = 'center';
+                ctx.fillText('ПАУЗА', canvas.width / 2, canvas.height / 2);
+            }
+        }
+        
+        function gameOver() {
+            isGameOver = true;
+            finalScoreElement.textContent = score;
+            gameOverScreen.style.display = 'block';
+            clearInterval(gameLoop);
+        }
+        
+        function restartGame() {
+            clearInterval(gameLoop);
+            initGame();
+            gameLoop = setInterval(() => {
+                update();
+                draw();
+            }, gameSpeed);
+            toggleMenu();
+        }
+        
+        function togglePause() {
+            if (!isGameOver) {
+                isPaused = !isPaused;
+                draw();
+            }
+            toggleMenu();
+        }
+        
+        // Управление
+        document.addEventListener('keydown', (e) => {
+            if (e.code === 'Space') {
+                e.preventDefault();
+                togglePause();
+                return;
+            }
+            
+            if (isPaused || isGameOver) return;
+            
+            switch(e.key) {
+                case 'ArrowUp':
+                case 'w':
+                case 'W':
+                case 'ц':
+                case 'Ц':
+                    if (direction.y !== 1) {
+                        nextDirection = { x: 0, y: -1 };
+                    }
+                    break;
+                case 'ArrowDown':
+                case 's':
+                case 'S':
+                case 'ы':
+                case 'Ы':
+                    if (direction.y !== -1) {
+                        nextDirection = { x: 0, y: 1 };
+                    }
+                    break;
+                case 'ArrowLeft':
+                case 'a':
+                case 'A':
+                case 'ф':
+                case 'Ф':
+                    if (direction.x !== 1) {
+                        nextDirection = { x: -1, y: 0 };
+                    }
+                    break;
+                case 'ArrowRight':
+                case 'd':
+                case 'D':
+                case 'в':
+                case 'В':
+                    if (direction.x !== -1) {
+                        nextDirection = { x: 1, y: 0 };
+                    }
+                    break;
+            }
+        });
+        
+        // Старт игры
+        initGame();
+        draw();
+        gameLoop = setInterval(() => {
+            update();
+            draw();
+        }, gameSpeed);
     </script>
 </body>
 </html>
